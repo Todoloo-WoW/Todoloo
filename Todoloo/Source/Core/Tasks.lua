@@ -285,6 +285,11 @@ end
 
 function Todoloo.Tasks.BuildTrackerGroupInfos()
     local infos = {}
+
+    if not Todoloo.isInitialized then
+        return infos
+    end
+
     local showCompleted = Todoloo.Config.Get(Todoloo.Config.Options.SHOW_COMPLETED_GROUPS)
 
     for groupId, group in ipairs(Todoloo.TaskManager:GetAllGroups()) do

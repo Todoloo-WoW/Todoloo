@@ -468,6 +468,10 @@ function TodolooAttachedTrackerContainerMixin:OnUpdate(elapsed)
 end
 
 function TodolooAttachedTrackerContainerMixin:Refresh()
+    if not Todoloo.isInitialized then
+        return
+    end
+    
     local module = self.module
     local tracker = ObjectiveTrackerFrame
 

@@ -43,12 +43,29 @@ function Todoloo.Utils.GetTaskDisplayText(task)
     return task.name
 end
 
----Get the player name including realm (will return in form "Detílium-ShatteredHand")
----@return string characterFullName In format "Player-Realm"
+local cachedCharacterFullName
+
+---@return string? characterFullName In format "Player-Realm"
 function Todoloo.Utils.GetCharacterFullName()
-    local characterName = UnitName("player");
-    local realmName = GetNormalizedRealmName();
-    return characterName .. "-" .. realmName;
+    if cachedCharacterFullName then
+        return cachedCharacterFullName
+    end
+
+    local characterName = UnitName("player")
+    local realmName = GetNormalizedRealmName()
+
+    if not characterName
+        or characterName == ""
+        or characterName == UNKNOWNOBJECT
+        or not realmName
+        or realmName == ""
+    then
+        return nil
+    end
+
+    cachedCharacterFullName = characterName .. "-" .. realmName
+
+    return cachedCharacterFullName
 end
 
 ---Split slash command
